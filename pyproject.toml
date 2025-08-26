@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68","wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm_interpretor"
+version = "0.1.0"
+description = "LLM-Assisted Interpretability pipeline: instrument, explain, validate, visualize"
+authors = [{ name="Your Name"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "transformers>=4.42",
+  "datasets>=2.20",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "scikit-learn>=1.4",
+  "tqdm>=4.66",
+  "pyarrow>=16.1",
+  "jinja2>=3.1",
+  "plotly>=5.22",
+  "streamlit>=1.36",
+  "litellm>=1.43",
+  "captum>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+llm-interpretor = "llm_interpretor.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

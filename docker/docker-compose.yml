@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file:
+      - ../.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../.artifacts:/app/.artifacts
+  ui:
+    image: python:3.11-slim
+    working_dir: /app
+    env_file:
+      - ../.env
+    command: bash -lc "pip install -U pip && pip install -e . && streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0"
+    volumes:
+      - ..:/app
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
